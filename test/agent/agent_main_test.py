@@ -35,6 +35,7 @@ from maa.custom_action import CustomAction
 from agent_test_utils import (
     CONNECT_TIMEOUT_MS,
     create_marker_path,
+    run_client_loss_test,
     run_connected_agent_test,
     start_agent_server,
     stop_agent_server,
@@ -148,6 +149,8 @@ def api_test():
         stop_agent_server(child_process)
 
     assert resource.unregister_custom_action("MyAct")
+
+    run_client_loss_test(AgentClient, agent_server_command)
 
     sink_report_file = create_marker_path("agent-sinks")
     run_connected_agent_test(

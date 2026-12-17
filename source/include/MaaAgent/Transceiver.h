@@ -100,6 +100,8 @@ protected:
     std::map<std::string /* uuid */, cv::Mat> recved_images_;
     std::map<std::string /* uuid */, ImageEncodedBuffer> recved_images_encoded_;
 
+    std::mutex socket_mutex_;
+
 private:
     static constexpr const char* kReqIdKey = "_req_id";
     static constexpr const char* kRespIdKey = "_resp_id";
@@ -122,7 +124,6 @@ private:
 
     bool is_bound_ = false;
 
-    std::mutex socket_mutex_;
     zmq::pollitem_t zmq_pollitem_send_ { };
     zmq::pollitem_t zmq_pollitem_recv_ { };
     std::chrono::milliseconds timeout_ = std::chrono::milliseconds::max();

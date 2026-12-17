@@ -38,6 +38,7 @@ from maa.custom_action import CustomAction
 from agent_test_utils import (
     CONNECT_TIMEOUT_MS,
     create_marker_path,
+    run_client_loss_test,
     run_connected_agent_test,
     run_custom_recognition,
     start_agent_server,
@@ -243,6 +244,9 @@ def run_tcp_flow(
         stop_agent_server(child_process)
 
     assert resource.unregister_custom_action("MyAct")
+
+    if test_startup_failures:
+        run_client_loss_test(AgentClient.create_tcp, agent_server_command)
 
     sink_report_file = create_marker_path("agent-tcp-sinks")
     run_connected_agent_test(
